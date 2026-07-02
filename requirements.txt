@@ -1,0 +1,6 @@
+# The core library and demo use only the Python standard library.
+# pytest is needed only to run the test suite.
+pytest>=7.0
+
+# Optional runtime deps for a real deployment (not needed for the demo):
+#   ollama  - local LLM inference for higher-quality entity/fact extraction
