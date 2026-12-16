@@ -1,11 +1,8 @@
-# markdown-brain
+# A local knowledge graph in Markdown
 
-A 100% local "second brain" that turns your conversations into a
-**knowledge graph of typed entities** stored as plain Markdown. Unlike a
-compiled wiki (one summary page per topic), every decision, commitment,
-and deadline becomes its own node linked to the people, projects, and
-organizations involved, so you can trace *state across conversations*
-rather than reading a flattened summary.
+Turn conversation history into a local knowledge graph of Markdown files.
+Each decision, commitment and deadline has its own entry linked to the
+people, projects and organizations involved.
 
 ## Why a graph, not a wiki
 
@@ -57,22 +54,7 @@ the conflict visible.
 
 ## Architecture / data flow
 
-```mermaid
-flowchart TD
-    M[Messages<br/>email, transcripts, chat] --> EX[Extract<br/>entities + facts]
-    EX --> ENT[Entities<br/>People/Projects/Orgs/Topics]
-    EX --> FCT[Facts<br/>Decision/Commitment/Deadline]
-    ENT --> MG{Evidence >= threshold?}
-    MG -->|yes| MAT[Materialize node<br/>merge into existing]
-    MG -->|no| DROP[Held as noise]
-    FCT --> LINK[Link facts to entities<br/>as backlinks]
-    MAT --> VAULT[(Markdown vault<br/>Obsidian-compatible)]
-    LINK --> VAULT
-    VAULT --> TODAY[Today.md entry point]
-    Q[Query] --> TODAY
-    TODAY --> TRAV[Traverse relevant nodes<br/>via backlinks]
-    TRAV --> BRIEF[Brief / commitments / deadlines]
-```
+![A local knowledge graph in Markdown · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 

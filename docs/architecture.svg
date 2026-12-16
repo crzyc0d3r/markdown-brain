@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="769" height="1171" viewBox="0 0 769 1171" role="img" aria-labelledby="title description">
+  <title id="title">A local knowledge graph in Markdown · Architecture and data flow</title>
+  <desc id="description">Messages email, transcripts, chat → Extract entities + facts. Extract entities + facts → Entities People/Projects/Orgs/Topics. Extract entities + facts → Facts Decision/Commitment/Deadline. Entities People/Projects/Orgs/Topics → Evidence &gt;= threshold?. Evidence &gt;= threshold? → Materialize node merge into existing (yes). Evidence &gt;= threshold? → Held as noise (no). Facts Decision/Commitment/Deadline → Link facts to entities as backlinks. Materialize node merge into existing → Markdown vault Obsidian-compatible. Link facts to entities as backlinks → Markdown vault Obsidian-compatible. Markdown vault Obsidian-compatible → Today.md entry point. Query → Today.md entry point. Today.md entry point → Traverse relevant nodes via backlinks. Traverse relevant nodes via backlinks → Brief / commitments / deadlines.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-clock" class="glyph"><circle cx="24" cy="24" r="20"/><path d="M24 11v14l9 6"/></g>
+    <g id="i-db" class="glyph"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10v28c0 8 34 8 34 0V10M7 24c0 8 34 8 34 0"/></g>
+    <g id="i-file" class="glyph"><path d="M4 10h16l5 6h19v25H4ZM4 22h40M12 31h13"/></g>
+    <g id="i-filter" class="glyph"><path d="M4 7h40L29 25v13l-10 5V25ZM12 16h24"/></g>
+    <g id="i-graph" class="glyph"><path d="m12 13 13 11-14 12m14-12 11-15M25 24l12 11"/><circle cx="10" cy="11" r="6"/><circle cx="25" cy="24" r="6"/><circle cx="38" cy="8" r="5"/><circle cx="9" cy="38" r="5"/><circle cx="39" cy="37" r="6"/></g>
+    <g id="i-search" class="glyph"><circle cx="20" cy="20" r="15"/><path d="M31 31l13 13M13 21l4 4 10-11"/></g>
+    <g id="i-split" class="glyph"><path d="M5 24h9q9 0 11-8t11-7h7l-6-6m6 6-6 6M14 24q9 0 11 8t11 7h7l-6-6m6 6-6 6"/></g>
+    <g id="i-stack" class="glyph"><path d="M3 14 24 4l21 10-21 10ZM3 24l21 10 21-10M3 34l21 10 21-10"/></g>
+  </defs>
+  <rect x="1" y="1" width="767" height="1169" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M353.5,76.27 C353.5,86.51 353.5,97.79 353.5,108.67" class="edge-bg"/><path d="M353.5,76.27 C353.5,86.51 353.5,97.79 353.5,108.67" class="edge"/><polygon class="arrow" points="357.11,108.37 353.5,118.67 349.9,108.37"/></g>
+    <g class="gray"><path d="M297.1,199.28 C278.66,211.47 257.99,225.14 238.77,237.85" class="edge-bg"/><path d="M297.1,199.28 C278.66,211.47 257.99,225.14 238.77,237.85" class="edge"/><polygon class="arrow" points="240.89,240.77 230.31,243.44 236.91,234.75"/></g>
+    <g class="gray"><path d="M410.77,199.44 C429.31,211.57 450.07,225.15 469.38,237.78" class="edge-bg"/><path d="M410.77,199.44 C429.31,211.57 450.07,225.15 469.38,237.78" class="edge"/><polygon class="arrow" points="471.24,234.69 477.89,243.35 467.3,240.72"/></g>
+    <g class="gray"><path d="M170.5,322.33 C170.5,332.54 170.5,343.74 170.5,354.43" class="edge-bg"/><path d="M170.5,322.33 C170.5,332.54 170.5,343.74 170.5,354.43" class="edge"/><polygon class="arrow" points="174.11,354.33 170.5,364.63 166.9,354.33"/></g>
+    <g class="green"><path d="M162.14,437.43 C154.7,467.18 143.72,511.12 135.2,545.2" class="edge-bg"/><path d="M162.14,437.43 C154.7,467.18 143.72,511.12 135.2,545.2" class="edge"/><polygon class="arrow" points="138.78,545.73 132.79,554.85 131.79,543.98"/></g>
+    <g class="red"><path d="M204.99,437.43 C238.11,469.55 288.28,518.2 324.31,553.14" class="edge-bg"/><path d="M204.99,437.43 C238.11,469.55 288.28,518.2 324.31,553.14" class="edge"/><polygon class="arrow" points="326.37,550.11 331.25,559.87 321.35,555.29"/></g>
+    <g class="gray"><path d="M538.5,322.4 C538.5,356.58 538.5,407.44 538.5,445.46" class="edge-bg"/><path d="M538.5,322.4 C538.5,356.58 538.5,407.44 538.5,445.46" class="edge"/><polygon class="arrow" points="542.11,445.36 538.5,455.66 534.9,445.36"/></g>
+    <g class="gray"><path d="M185.03,635.45 C205.56,647.75 228.59,661.54 249.93,674.32" class="edge-bg"/><path d="M185.03,635.45 C205.56,647.75 228.59,661.54 249.93,674.32" class="edge"/><polygon class="arrow" points="251.56,671.1 258.54,679.48 247.85,677.28"/></g>
+    <g class="gray"><path d="M529.19,536.47 C520.26,566.09 504.27,606.97 478.5,634.99 464.3,650.44 446.58,663.66 428.28,674.73" class="edge-bg"/><path d="M529.19,536.47 C520.26,566.09 504.27,606.97 478.5,634.99 464.3,650.44 446.58,663.66 428.28,674.73" class="edge"/><polygon class="arrow" points="430.32,677.71 419.6,679.73 426.72,671.46"/></g>
+    <g class="gray"><path d="M361.2,758.34 C372.49,769.82 385.01,782.56 396.67,794.42" class="edge-bg"/><path d="M361.2,758.34 C372.49,769.82 385.01,782.56 396.67,794.42" class="edge"/><polygon class="arrow" points="399.24,791.89 403.89,801.76 394.09,796.94"/></g>
+    <g class="gray"><path d="M521.85,754.21 C509.47,766.81 495.19,781.34 482.02,794.73" class="edge-bg"/><path d="M521.85,754.21 C509.47,766.81 495.19,781.34 482.02,794.73" class="edge"/><polygon class="arrow" points="484.78,797.07 474.99,801.89 479.64,792.02"/></g>
+    <g class="gray"><path d="M439.5,873.21 C439.5,883.26 439.5,894.55 439.5,905.5" class="edge-bg"/><path d="M439.5,873.21 C439.5,883.26 439.5,894.55 439.5,905.5" class="edge"/><polygon class="arrow" points="443.11,905.34 439.5,915.64 435.9,905.34"/></g>
+    <g class="gray"><path d="M439.5,996.29 C439.5,1006.52 439.5,1017.8 439.5,1028.68" class="edge-bg"/><path d="M439.5,996.29 C439.5,1006.52 439.5,1017.8 439.5,1028.68" class="edge"/><polygon class="arrow" points="443.11,1028.39 439.5,1038.69 435.9,1028.39"/></g>
+    <g class="ink"><rect class="node" x="218" y="0" width="271" height="76" rx="14"/><circle class="well" cx="249" cy="38" r="20"/><use xlink:href="#i-file" transform="translate(235.8,24.8) scale(.55)"/><text x="374.5" y="32.5" class="main">Messages</text><text x="374.5" y="55.5" class="sub">email, transcripts, chat</text></g>
+    <g class="green"><rect class="node" x="251.5" y="122.99" width="204" height="76" rx="14"/><circle class="well" cx="282.5" cy="160.99" r="20"/><use xlink:href="#i-filter" transform="translate(269.3,147.79) scale(.55)"/><text x="374.5" y="155.49" class="main">Extract</text><text x="374.5" y="178.49" class="sub">entities + facts</text></g>
+    <g class="blue"><rect class="node" x="7.5" y="245.99" width="326" height="76" rx="14"/><circle class="well" cx="38.5" cy="283.99" r="20"/><use xlink:href="#i-stack" transform="translate(25.3,270.79) scale(.55)"/><text x="191.5" y="278.49" class="main">Entities</text><text x="191.5" y="301.49" class="sub">People/Projects/Orgs/Topics</text></g>
+    <g class="violet"><rect class="node" x="360" y="245.99" width="357" height="76" rx="14"/><circle class="well" cx="391" cy="283.99" r="20"/><use xlink:href="#i-clock" transform="translate(377.8,270.79) scale(.55)"/><text x="559.5" y="278.49" class="main">Facts</text><text x="559.5" y="301.49" class="sub">Decision/Commitment/Deadline</text></g>
+    <g class="amber"><rect class="node" x="30" y="368.99" width="281" height="68" rx="14"/><circle class="well" cx="61" cy="402.99" r="20"/><use xlink:href="#i-split" transform="translate(47.8,389.79) scale(.55)"/><text x="191.5" y="408.99" class="main">Evidence &gt;= threshold?</text></g>
+    <g class="blue"><rect class="node" x="0" y="558.99" width="245" height="76" rx="14"/><circle class="well" cx="31" cy="596.99" r="20"/><use xlink:href="#i-graph" transform="translate(17.8,583.79) scale(.55)"/><text x="143.5" y="591.49" class="main">Materialize node</text><text x="143.5" y="614.49" class="sub">merge into existing</text></g>
+    <g class="green"><rect class="node" x="272.5" y="562.99" width="192" height="68" rx="14"/><circle class="well" cx="303.5" cy="596.99" r="20"/><use xlink:href="#i-check" transform="translate(290.3,583.79) scale(.55)"/><text x="389.5" y="602.99" class="main">Held as noise</text></g>
+    <g class="violet"><rect class="node" x="413.5" y="459.99" width="250" height="76" rx="14"/><circle class="well" cx="444.5" cy="497.99" r="20"/><use xlink:href="#i-graph" transform="translate(431.3,484.79) scale(.55)"/><text x="559.5" y="492.49" class="main">Link facts to entities</text><text x="559.5" y="515.49" class="sub">as backlinks</text></g>
+    <g class="green"><rect class="node" x="195" y="682" width="259" height="76" rx="14"/><circle class="well" cx="226" cy="720" r="20"/><use xlink:href="#i-db" transform="translate(212.8,706.8) scale(.55)"/><text x="345.5" y="714.5" class="main">Markdown vault</text><text x="345.5" y="737.5" class="sub">Obsidian-compatible</text></g>
+    <g class="blue"><rect class="node" x="307.5" y="805" width="264" height="68" rx="14"/><circle class="well" cx="338.5" cy="839" r="20"/><use xlink:href="#i-file" transform="translate(325.3,825.8) scale(.55)"/><text x="460.5" y="845" class="main">Today.md entry point</text></g>
+    <g class="ink"><rect class="node" x="481.5" y="686" width="146" height="68" rx="14"/><circle class="well" cx="512.5" cy="720" r="20"/><use xlink:href="#i-search" transform="translate(499.3,706.8) scale(.55)"/><text x="575.5" y="726" class="main">Query</text></g>
+    <g class="blue"><rect class="node" x="298" y="920" width="283" height="76" rx="14"/><circle class="well" cx="329" cy="958" r="20"/><use xlink:href="#i-graph" transform="translate(315.8,944.8) scale(.55)"/><text x="460.5" y="952.5" class="main">Traverse relevant nodes</text><text x="460.5" y="975.5" class="sub">via backlinks</text></g>
+    <g class="violet"><rect class="node" x="305.5" y="1043" width="268" height="76" rx="14"/><circle class="well" cx="336.5" cy="1081" r="20"/><use xlink:href="#i-clock" transform="translate(323.3,1067.8) scale(.55)"/><text x="460.5" y="1075.5" class="main">Brief / commitments /</text><text x="460.5" y="1098.5" class="main">deadlines</text></g>
+    <g class="green"><rect class="pill" x="160.32" y="482.99" width="48" height="30" rx="10"/><text x="184.32" y="503.59" class="badge">yes</text></g>
+    <g class="red"><rect class="pill" x="308.46" y="482.99" width="43" height="30" rx="10"/><text x="329.96" y="503.59" class="badge">no</text></g>
+  </g>
+</svg>
